@@ -10,7 +10,7 @@ import java.util.Arrays;
 
 public class Main {
 
-    static void main() {
+    public static void main(String[] args) {
 
         Function[][] topology = {
                 {Functions.ID, Functions.ID}, {Functions.SIGMOID, Functions.SIGMOID}, {Functions.ID}
@@ -20,13 +20,13 @@ public class Main {
 
 
         Reader.DataSet data = Reader.readData(
-                "/training.csv", network.getInputSize(), network.getOutputSize()
+                "C:\\Users\\Vitaly\\Downloads\\data_cats_modified.csv", network.getInputSize(), network.getOutputSize()
         );
 
 
         network.initRandomWeights();
 
-        TrainingResult result = network.train(data.inputs(), data.outputs(), 100000,0.01,0.00001);
+        TrainingResult result = network.train(data.inputs(), data.outputs(), 10000000,0.01,0.00001);
 
         System.out.println("Epochen: " + result.epochs());
         System.out.println("Fehler: " + result.error());
